@@ -1,0 +1,80 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+enum LessonStatus {
+  SCHEDULED
+  COMPLETED
+  RESCHEDULED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  REFUNDED
+}
+
+abstract class User {
+  #id : Long
+  #name : String
+  #email : String
+  +login(email : String, password : String) : boolean
+  +logout() : void
+}
+
+class Student extends User {
+  -parentContact : String
+  -lessonBalance : int
+  -lowBalanceThreshold : int
+  +getBalance() : int
+  +hasLowBalance() : boolean
+  +topUpBalance(lessonsCount : int) : void
+  +deductLesson() : void
+}
+
+class Tutor extends User {
+  -hourlyRate : Decimal
+  +createSlot(startAt : DateTime, endAt : DateTime) : Lesson
+  +recordPayment(studentId : Long, lessonsCount : int, amount : Decimal) : Payment
+  +updateLessonStatus(lessonId : Long, status : LessonStatus) : void
+}
+
+class Lesson {
+  -id : Long
+  -scheduledAt : DateTime
+  -durationMinutes : int
+  -status : LessonStatus
+  -isCharged : boolean
+  +markCompleted() : void
+  +reschedule(newTime : DateTime) : void
+  +cancel() : void
+}
+
+class Payment {
+  -id : Long
+  -amount : Decimal
+  -lessonsCount : int
+  -paidAt : DateTime
+  -status : PaymentStatus
+  +confirm() : void
+  +refund() : void
+}
+
+class BalanceTransaction {
+  -id : Long
+  -deltaLessons : int
+  -reason : String
+  -createdAt : DateTime
+}
+
+Tutor "1" --> "0..*" Student : teaches
+Tutor "1" --> "0..*" Lesson : manages
+Student "1" --> "0..*" Lesson : attends
+Student "1" --> "0..*" Payment : makes
+Student "1" *-- "0..*" BalanceTransaction : history
+Lesson "0..1" --> "0..1" BalanceTransaction : triggers
+Payment "1" --> "0..*" BalanceTransaction : credits
+
+Lesson --> LessonStatus
+Payment --> PaymentStatus
+@enduml

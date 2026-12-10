@@ -1,0 +1,47 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Учень / Батьки" as Student
+actor "Викладач" as Tutor
+actor "Платіжна система / Сервіс сповіщень" as ExtSvc
+
+rectangle "TutorHub" {
+  usecase "Зареєструватися та увійти" as UC1
+  usecase "Перевірити права доступу та сесію" as UC2
+  usecase "Переглянути розклад і баланс занять" as UC3
+  usecase "Оплатити пакет занять" as UC4
+  usecase "Надіслати нагадування або квитанцію" as UC5
+  usecase "Керувати розкладом занять" as UC6
+  usecase "Зафіксувати оплату учня" as UC7
+  usecase "Змінити статус уроку та списати заняття" as UC8
+  usecase "Перенести або скасувати урок" as UC9
+  usecase "Переглянути статистику та боржників" as UC10
+}
+
+Student --> UC1
+Student --> UC3
+Student --> UC4
+
+Tutor --> UC1
+Tutor --> UC6
+Tutor --> UC7
+Tutor --> UC8
+Tutor --> UC9
+Tutor --> UC10
+
+UC3 ..> UC2 : <<include>>
+UC4 ..> UC2 : <<include>>
+UC6 ..> UC2 : <<include>>
+UC7 ..> UC2 : <<include>>
+UC8 ..> UC2 : <<include>>
+UC9 ..> UC2 : <<include>>
+UC10 ..> UC2 : <<include>>
+
+UC4 ..> UC5 : <<include>>
+UC8 ..> UC5 : <<extend>>\n[баланс низький або урок проведено]
+UC9 ..> UC5 : <<extend>>\n[потрібне сповіщення]
+
+UC4 --> ExtSvc
+UC5 --> ExtSvc
+@enduml
