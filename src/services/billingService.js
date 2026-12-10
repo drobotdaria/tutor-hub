@@ -2,6 +2,10 @@ const { PAYMENT_STATUS, TRANSACTION_REASON } = require("../models/paymentTypes")
 const { validatePaymentInput } = require("../utils/paymentValidation");
 
 function recordPaymentAndTopUp(student, amount, lessonsCount, lowBalanceThreshold = 2) {
+  if (!student || typeof student !== "object") {
+    throw new Error("Valid student object is required");
+  }
+
   validatePaymentInput(amount, lessonsCount);
 
   const previousBalance = student.lessonBalance || 0;
