@@ -1,0 +1,45 @@
+name: CI – Автоматичне тестування
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      # Крок 1: Отримуємо код репозиторію
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Крок 2: Налаштовуємо Node.js з кешуванням npm-залежностей
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      # Крок 3: Встановлюємо залежності з package-lock.json
+      - name: Install dependencies
+        run: npm ci
+
+      # Крок 4: Запускаємо unit-тести (при помилці workflow завершиться з exit code != 0)
+      - name: Run unit tests
+        run: npm test
+
+      # Крок 5: Запускаємо перевірку покриття коду для формування звіту coverage/
+      - name: Run coverage report
+        run: npx jest --coverage
+
+      # Крок 6: Зберігаємо артефакт результатів покриття навіть при падінні попередніх кроків
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: coverage/
+          retention-days: 7
