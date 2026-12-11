@@ -21,3 +21,4 @@ UML architecture models for **TutorHub** (stored in `docs/diagrams/`):
 - **Use Case Diagram:** [use_case.puml](docs/diagrams/use_case.puml) | ![Use Case Diagram](docs/diagrams/use_case.png)
 - **Class Diagram:** [class.puml](docs/diagrams/class.puml) | ![Class Diagram](docs/diagrams/class.png)
 - **Sequence Diagram (Lesson Billing & Status):** [sequence_lesson_billing.puml](docs/diagrams/sequence_lesson_billing.puml) | ![Sequence Diagram](docs/diagrams/sequence_lesson_billing.png)
+Add-Content -Path README.md -Value "`n## CI/CD`nАвтоматичне тестування налаштовано через GitHub Actions."
