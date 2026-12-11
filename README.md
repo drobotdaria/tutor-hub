@@ -1,5 +1,7 @@
 # TutorHub
+![CI](https://github.com/drobotdaria/tutor-hub/actions/workflows/ci.yml/badge.svg)
 
+Система обліку занять, розкладу та оплат для репетиторів.
 Web platform for tutoring schedule management, lesson tracking, homework notes, and payment balance accounting.
 
 ## Project Documentation (`docs/`)
